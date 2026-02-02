@@ -1,0 +1,90 @@
+<div class="container">
+
+    <div class="header">
+      <h1> Stock Portfolio Analyzer</h1>
+      <p>Calculate and visualize your investment portfolio</p>
+    </div>
+  
+    <div class="form-section">
+  
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" [(ngModel)]="startDate" [min]="minStartDate">
+        </div>
+  
+        <div class="form-group">
+          <label>End Date</label>
+          <input type="date" [(ngModel)]="endDate" [max]="maxEndDate">
+        </div>
+  
+        <div class="form-group">
+          <label>Investment Amount</label>
+          <input type="number" [(ngModel)]="investmentAmount">
+        </div>
+      </div>
+  
+      <label>Select Stocks</label>
+  
+      <div class="checkbox-group">
+        <div class="checkbox-item"
+             *ngFor="let stock of stockList"
+             [class.checked]="stock.checked"
+             (click)="toggleStock(stock)">
+          <input type="checkbox" [(ngModel)]="stock.checked">
+          <label>
+            <strong>{{stock.symbol}}</strong><br>
+            <small>{{stock.name}}</small>
+          </label>
+        </div>
+      </div>
+  
+      <button class="calculate-btn" (click)="calculatePortfolio()">
+        Calculate Portfolio Value
+      </button>
+    </div>
+  
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  
+    <div *ngIf="showResults" class="results-card">
+
+        <h3>Portfolio Value</h3>
+      
+        <div class="value-display">
+          ${{ finalValue | number:'1.2-2' }}
+        </div>
+      
+        <div class="value-details">
+          <div>
+            <span>Initial Investment </span>
+            <strong>{{ investmentAmount | currency:'USD' }}</strong>
+          </div>
+      
+          <div>
+            <span>Total Return</span>
+            <strong
+              [style.color]="totalReturn >= 0 ? 'limegreen' : 'red'">
+              ${{ totalReturn | number:'1.2-2' }}
+            </strong>
+          </div>
+      
+          <div>
+            <span>Return %</span>
+            <strong
+              [style.color]="returnPercentage >= 0 ? 'limegreen' : 'red'">
+              {{ returnPercentage | number:'1.2-2' }}%
+            </strong>
+          </div>
+        </div>
+      
+      </div>
+      
+
+    <div  class="chart-container">
+      <canvas #chartCanvas></canvas>
+    </div>
+  
+  </div>
+  
